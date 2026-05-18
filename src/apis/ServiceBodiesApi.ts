@@ -23,6 +23,7 @@ export interface GetSemanticServiceBodiesRequest {
     services?: string;
     recursive?: GetSemanticServiceBodiesRecursiveEnum;
     parents?: GetSemanticServiceBodiesParentsEnum;
+    rootServerIds?: string;
 }
 
 /**
@@ -46,6 +47,10 @@ export class ServiceBodiesApi extends runtime.BaseAPI {
 
         if (requestParameters['parents'] != null) {
             queryParameters['parents'] = requestParameters['parents'];
+        }
+
+        if (requestParameters['rootServerIds'] != null) {
+            queryParameters['root_server_ids'] = requestParameters['rootServerIds'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};

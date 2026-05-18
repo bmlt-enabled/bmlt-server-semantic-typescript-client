@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost:8000/main_server*
 
 ## getSemanticServiceBodies
 
-> Array&lt;SemanticServiceBody&gt; getSemanticServiceBodies(services, recursive, parents)
+> Array&lt;SemanticServiceBody&gt; getSemanticServiceBodies(services, recursive, parents, rootServerIds)
 
 Get service bodies
 
@@ -34,6 +34,8 @@ async function example() {
     recursive: recursive_example,
     // '0' | '1' | Set to `1` to include parent service bodies in the result. (optional)
     parents: parents_example,
+    // string | Aggregator mode only. Comma-separated root server IDs. Positive includes, negative excludes. (optional)
+    rootServerIds: rootServerIds_example,
   } satisfies GetSemanticServiceBodiesRequest;
 
   try {
@@ -56,6 +58,7 @@ example().catch(console.error);
 | **services** | `string` | Service body IDs as comma-separated values. Positive includes, negative excludes. | [Optional] [Defaults to `undefined`] |
 | **recursive** | `0`, `1` | Set to &#x60;1&#x60; to include child service bodies when filtering by &#x60;services&#x60;. | [Optional] [Defaults to `undefined`] [Enum: 0, 1] |
 | **parents** | `0`, `1` | Set to &#x60;1&#x60; to include parent service bodies in the result. | [Optional] [Defaults to `undefined`] [Enum: 0, 1] |
+| **rootServerIds** | `string` | Aggregator mode only. Comma-separated root server IDs. Positive includes, negative excludes. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 

@@ -386,7 +386,8 @@ export type GetSearchResultsSortKeyEnum = typeof GetSearchResultsSortKeyEnum[key
  * @export
  */
 export const GetSearchResultsAdvancedPublishedEnum = {
-    NUMBER_MINUS_1: -1,
-    NUMBER_0: 0
+    NUMBER_1: 1,
+    NUMBER_0: 0,
+    NUMBER_MINUS_1: -1
 } as const;
 export type GetSearchResultsAdvancedPublishedEnum = typeof GetSearchResultsAdvancedPublishedEnum[keyof typeof GetSearchResultsAdvancedPublishedEnum];

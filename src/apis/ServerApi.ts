@@ -14,10 +14,10 @@
 
 import * as runtime from '../runtime';
 import {
-    type GetCoverageArea200Response,
-    GetCoverageArea200ResponseFromJSON,
-    GetCoverageArea200ResponseToJSON,
-} from '../models/GetCoverageArea200Response';
+    type GetCoverageArea200ResponseInner,
+    GetCoverageArea200ResponseInnerFromJSON,
+    GetCoverageArea200ResponseInnerToJSON,
+} from '../models/GetCoverageArea200ResponseInner';
 import {
     type SemanticServerInfo,
     SemanticServerInfoFromJSON,
@@ -51,17 +51,17 @@ export class ServerApi extends runtime.BaseAPI {
     /**
      * Get the geographic coverage bounding box for this server
      */
-    async getCoverageAreaRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCoverageArea200Response>> {
+    async getCoverageAreaRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<GetCoverageArea200ResponseInner>>> {
         const requestOptions = await this.getCoverageAreaRequestOpts();
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetCoverageArea200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(GetCoverageArea200ResponseInnerFromJSON));
     }
 
     /**
      * Get the geographic coverage bounding box for this server
      */
-    async getCoverageArea(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCoverageArea200Response> {
+    async getCoverageArea(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<GetCoverageArea200ResponseInner>> {
         const response = await this.getCoverageAreaRaw(initOverrides);
         return await response.value();
     }

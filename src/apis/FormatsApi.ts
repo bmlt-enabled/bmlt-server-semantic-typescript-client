@@ -24,6 +24,7 @@ export interface GetSemanticFormatsRequest {
     showAll?: GetSemanticFormatsShowAllEnum;
     formatIds?: string;
     keyStrings?: string;
+    rootServerIds?: string;
 }
 
 /**
@@ -51,6 +52,10 @@ export class FormatsApi extends runtime.BaseAPI {
 
         if (requestParameters['keyStrings'] != null) {
             queryParameters['key_strings'] = requestParameters['keyStrings'];
+        }
+
+        if (requestParameters['rootServerIds'] != null) {
+            queryParameters['root_server_ids'] = requestParameters['rootServerIds'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};

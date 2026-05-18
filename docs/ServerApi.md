@@ -11,7 +11,7 @@ All URIs are relative to *http://localhost:8000/main_server*
 
 ## getCoverageArea
 
-> GetCoverageArea200Response getCoverageArea()
+> Array&lt;GetCoverageArea200ResponseInner&gt; getCoverageArea()
 
 Get the geographic coverage bounding box for this server
 
@@ -46,7 +46,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**GetCoverageArea200Response**](GetCoverageArea200Response.md)
+[**Array&lt;GetCoverageArea200ResponseInner&gt;**](GetCoverageArea200ResponseInner.md)
 
 ### Authorization
 

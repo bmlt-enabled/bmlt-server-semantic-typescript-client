@@ -1,6 +1,6 @@
 # bmlt-server-semantic-client@1.0.0
 
-A TypeScript SDK client for the localhost API.
+A TypeScript SDK client for the BMLT Semantic API.
 
 ## Usage
 
@@ -73,7 +73,7 @@ All URIs are relative to *http://localhost:8000/main_server*
 
 ### Models
 
-- [GetCoverageArea200Response](docs/GetCoverageArea200Response.md)
+- [GetCoverageArea200ResponseInner](docs/GetCoverageArea200ResponseInner.md)
 - [GetFieldKeys200ResponseInner](docs/GetFieldKeys200ResponseInner.md)
 - [GetFieldValues200ResponseInner](docs/GetFieldValues200ResponseInner.md)
 - [GetSearchResults200Response](docs/GetSearchResults200Response.md)
@@ -84,6 +84,10 @@ All URIs are relative to *http://localhost:8000/main_server*
 - [SemanticMeetingChange](docs/SemanticMeetingChange.md)
 - [SemanticServerInfo](docs/SemanticServerInfo.md)
 - [SemanticServerInfoAggregatorModeEnabled](docs/SemanticServerInfoAggregatorModeEnabled.md)
+- [SemanticServerInfoAutoGeocodingEnabled](docs/SemanticServerInfoAutoGeocodingEnabled.md)
+- [SemanticServerInfoCountyAutoGeocodingEnabled](docs/SemanticServerInfoCountyAutoGeocodingEnabled.md)
+- [SemanticServerInfoDefaultClosedStatus](docs/SemanticServerInfoDefaultClosedStatus.md)
+- [SemanticServerInfoZipAutoGeocodingEnabled](docs/SemanticServerInfoZipAutoGeocodingEnabled.md)
 - [SemanticServiceBody](docs/SemanticServiceBody.md)
 
 ### Authorization

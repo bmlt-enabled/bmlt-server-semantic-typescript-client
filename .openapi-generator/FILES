@@ -3,7 +3,7 @@
 README.md
 docs/FieldsApi.md
 docs/FormatsApi.md
-docs/GetCoverageArea200Response.md
+docs/GetCoverageArea200ResponseInner.md
 docs/GetFieldKeys200ResponseInner.md
 docs/GetFieldValues200ResponseInner.md
 docs/GetSearchResults200Response.md
@@ -15,6 +15,10 @@ docs/SemanticMeeting.md
 docs/SemanticMeetingChange.md
 docs/SemanticServerInfo.md
 docs/SemanticServerInfoAggregatorModeEnabled.md
+docs/SemanticServerInfoAutoGeocodingEnabled.md
+docs/SemanticServerInfoCountyAutoGeocodingEnabled.md
+docs/SemanticServerInfoDefaultClosedStatus.md
+docs/SemanticServerInfoZipAutoGeocodingEnabled.md
 docs/SemanticServiceBody.md
 docs/ServerApi.md
 docs/ServiceBodiesApi.md
@@ -26,7 +30,7 @@ src/apis/ServerApi.ts
 src/apis/ServiceBodiesApi.ts
 src/apis/index.ts
 src/index.ts
-src/models/GetCoverageArea200Response.ts
+src/models/GetCoverageArea200ResponseInner.ts
 src/models/GetFieldKeys200ResponseInner.ts
 src/models/GetFieldValues200ResponseInner.ts
 src/models/GetSearchResults200Response.ts
@@ -37,6 +41,10 @@ src/models/SemanticMeeting.ts
 src/models/SemanticMeetingChange.ts
 src/models/SemanticServerInfo.ts
 src/models/SemanticServerInfoAggregatorModeEnabled.ts
+src/models/SemanticServerInfoAutoGeocodingEnabled.ts
+src/models/SemanticServerInfoCountyAutoGeocodingEnabled.ts
+src/models/SemanticServerInfoDefaultClosedStatus.ts
+src/models/SemanticServerInfoZipAutoGeocodingEnabled.ts
 src/models/SemanticServiceBody.ts
 src/models/index.ts
 src/runtime.ts

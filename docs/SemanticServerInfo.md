@@ -25,6 +25,14 @@ Name | Type
 `meetingCountiesAndSubProvinces` | string
 `availableKeys` | string
 `googleApiKey` | string
+`dbVersion` | string
+`dbPrefix` | string
+`phpVersion` | string
+`autoGeocodingEnabled` | [SemanticServerInfoAutoGeocodingEnabled](SemanticServerInfoAutoGeocodingEnabled.md)
+`countyAutoGeocodingEnabled` | [SemanticServerInfoCountyAutoGeocodingEnabled](SemanticServerInfoCountyAutoGeocodingEnabled.md)
+`zipAutoGeocodingEnabled` | [SemanticServerInfoZipAutoGeocodingEnabled](SemanticServerInfoZipAutoGeocodingEnabled.md)
+`commit` | string
+`defaultClosedStatus` | [SemanticServerInfoDefaultClosedStatus](SemanticServerInfoDefaultClosedStatus.md)
 `aggregatorModeEnabled` | [SemanticServerInfoAggregatorModeEnabled](SemanticServerInfoAggregatorModeEnabled.md)
 
 ## Example
@@ -53,6 +61,14 @@ const example = {
   "meetingCountiesAndSubProvinces": null,
   "availableKeys": null,
   "googleApiKey": null,
+  "dbVersion": null,
+  "dbPrefix": null,
+  "phpVersion": null,
+  "autoGeocodingEnabled": null,
+  "countyAutoGeocodingEnabled": null,
+  "zipAutoGeocodingEnabled": null,
+  "commit": null,
+  "defaultClosedStatus": null,
   "aggregatorModeEnabled": null,
 } satisfies SemanticServerInfo
 

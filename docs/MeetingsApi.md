@@ -173,7 +173,7 @@ async function example() {
     pageSize: 56,
     // number | Page number, 1-based. Only meaningful when `page_size` is set. (optional)
     pageNum: 56,
-    // -1 | 0 | Published-status filter. Omit to return only published meetings. `0` returns both. `-1` returns only unpublished (requires authentication). (optional)
+    // 1 | 0 | -1 | Published-status filter. `1` (default) returns only published meetings, `0` returns both, `-1` returns only unpublished (requires authentication). (optional)
     advancedPublished: 56,
     // string | Language code for translated format names (en, de, fr, es, it, pl, pt, sv, dk, fa). (optional)
     langEnum: langEnum_example,
@@ -232,7 +232,7 @@ example().catch(console.error);
 | **sortKey** | `weekday`, `time`, `town`, `state`, `weekday_state` | Predefined sort alias. | [Optional] [Defaults to `undefined`] [Enum: weekday, time, town, state, weekday_state] |
 | **pageSize** | `number` | Number of results per page. | [Optional] [Defaults to `undefined`] |
 | **pageNum** | `number` | Page number, 1-based. Only meaningful when &#x60;page_size&#x60; is set. | [Optional] [Defaults to `1`] |
-| **advancedPublished** | `-1`, `0` | Published-status filter. Omit to return only published meetings. &#x60;0&#x60; returns both. &#x60;-1&#x60; returns only unpublished (requires authentication). | [Optional] [Defaults to `undefined`] [Enum: -1, 0] |
+| **advancedPublished** | `1`, `0`, `-1` | Published-status filter. &#x60;1&#x60; (default) returns only published meetings, &#x60;0&#x60; returns both, &#x60;-1&#x60; returns only unpublished (requires authentication). | [Optional] [Defaults to `1`] [Enum: 1, 0, -1] |
 | **langEnum** | `string` | Language code for translated format names (en, de, fr, es, it, pl, pt, sv, dk, fa). | [Optional] [Defaults to `undefined`] |
 | **rootServerIds** | `string` | Aggregator mode only. Comma-separated root server IDs. Positive includes, negative excludes. | [Optional] [Defaults to `undefined`] |
 

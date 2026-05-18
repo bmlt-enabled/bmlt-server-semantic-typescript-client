@@ -20,6 +20,34 @@ import {
     SemanticServerInfoAggregatorModeEnabledToJSON,
     SemanticServerInfoAggregatorModeEnabledToJSONTyped,
 } from './SemanticServerInfoAggregatorModeEnabled';
+import type { SemanticServerInfoCountyAutoGeocodingEnabled } from './SemanticServerInfoCountyAutoGeocodingEnabled';
+import {
+    SemanticServerInfoCountyAutoGeocodingEnabledFromJSON,
+    SemanticServerInfoCountyAutoGeocodingEnabledFromJSONTyped,
+    SemanticServerInfoCountyAutoGeocodingEnabledToJSON,
+    SemanticServerInfoCountyAutoGeocodingEnabledToJSONTyped,
+} from './SemanticServerInfoCountyAutoGeocodingEnabled';
+import type { SemanticServerInfoAutoGeocodingEnabled } from './SemanticServerInfoAutoGeocodingEnabled';
+import {
+    SemanticServerInfoAutoGeocodingEnabledFromJSON,
+    SemanticServerInfoAutoGeocodingEnabledFromJSONTyped,
+    SemanticServerInfoAutoGeocodingEnabledToJSON,
+    SemanticServerInfoAutoGeocodingEnabledToJSONTyped,
+} from './SemanticServerInfoAutoGeocodingEnabled';
+import type { SemanticServerInfoDefaultClosedStatus } from './SemanticServerInfoDefaultClosedStatus';
+import {
+    SemanticServerInfoDefaultClosedStatusFromJSON,
+    SemanticServerInfoDefaultClosedStatusFromJSONTyped,
+    SemanticServerInfoDefaultClosedStatusToJSON,
+    SemanticServerInfoDefaultClosedStatusToJSONTyped,
+} from './SemanticServerInfoDefaultClosedStatus';
+import type { SemanticServerInfoZipAutoGeocodingEnabled } from './SemanticServerInfoZipAutoGeocodingEnabled';
+import {
+    SemanticServerInfoZipAutoGeocodingEnabledFromJSON,
+    SemanticServerInfoZipAutoGeocodingEnabledFromJSONTyped,
+    SemanticServerInfoZipAutoGeocodingEnabledToJSON,
+    SemanticServerInfoZipAutoGeocodingEnabledToJSONTyped,
+} from './SemanticServerInfoZipAutoGeocodingEnabled';
 
 /**
  * 
@@ -143,6 +171,54 @@ export interface SemanticServerInfo {
      */
     googleApiKey?: string;
     /**
+     * Identifier of the most recently applied database migration.
+     * @type {string}
+     * @memberof SemanticServerInfo
+     */
+    dbVersion?: string;
+    /**
+     * Configured database table prefix.
+     * @type {string}
+     * @memberof SemanticServerInfo
+     */
+    dbPrefix?: string;
+    /**
+     * PHP version powering the server.
+     * @type {string}
+     * @memberof SemanticServerInfo
+     */
+    phpVersion?: string;
+    /**
+     * 
+     * @type {SemanticServerInfoAutoGeocodingEnabled}
+     * @memberof SemanticServerInfo
+     */
+    autoGeocodingEnabled?: SemanticServerInfoAutoGeocodingEnabled;
+    /**
+     * 
+     * @type {SemanticServerInfoCountyAutoGeocodingEnabled}
+     * @memberof SemanticServerInfo
+     */
+    countyAutoGeocodingEnabled?: SemanticServerInfoCountyAutoGeocodingEnabled;
+    /**
+     * 
+     * @type {SemanticServerInfoZipAutoGeocodingEnabled}
+     * @memberof SemanticServerInfo
+     */
+    zipAutoGeocodingEnabled?: SemanticServerInfoZipAutoGeocodingEnabled;
+    /**
+     * Source-control commit identifier of the running build.
+     * @type {string}
+     * @memberof SemanticServerInfo
+     */
+    commit?: string;
+    /**
+     * 
+     * @type {SemanticServerInfoDefaultClosedStatus}
+     * @memberof SemanticServerInfo
+     */
+    defaultClosedStatus?: SemanticServerInfoDefaultClosedStatus;
+    /**
      * 
      * @type {SemanticServerInfoAggregatorModeEnabled}
      * @memberof SemanticServerInfo
@@ -198,6 +274,14 @@ export function SemanticServerInfoFromJSONTyped(json: any, ignoreDiscriminator: 
         'meetingCountiesAndSubProvinces': json['meeting_counties_and_sub_provinces'] == null ? undefined : json['meeting_counties_and_sub_provinces'],
         'availableKeys': json['available_keys'] == null ? undefined : json['available_keys'],
         'googleApiKey': json['google_api_key'] == null ? undefined : json['google_api_key'],
+        'dbVersion': json['dbVersion'] == null ? undefined : json['dbVersion'],
+        'dbPrefix': json['dbPrefix'] == null ? undefined : json['dbPrefix'],
+        'phpVersion': json['phpVersion'] == null ? undefined : json['phpVersion'],
+        'autoGeocodingEnabled': json['auto_geocoding_enabled'] == null ? undefined : SemanticServerInfoAutoGeocodingEnabledFromJSON(json['auto_geocoding_enabled']),
+        'countyAutoGeocodingEnabled': json['county_auto_geocoding_enabled'] == null ? undefined : SemanticServerInfoCountyAutoGeocodingEnabledFromJSON(json['county_auto_geocoding_enabled']),
+        'zipAutoGeocodingEnabled': json['zip_auto_geocoding_enabled'] == null ? undefined : SemanticServerInfoZipAutoGeocodingEnabledFromJSON(json['zip_auto_geocoding_enabled']),
+        'commit': json['commit'] == null ? undefined : json['commit'],
+        'defaultClosedStatus': json['default_closed_status'] == null ? undefined : SemanticServerInfoDefaultClosedStatusFromJSON(json['default_closed_status']),
         'aggregatorModeEnabled': json['aggregator_mode_enabled'] == null ? undefined : SemanticServerInfoAggregatorModeEnabledFromJSON(json['aggregator_mode_enabled']),
     };
 }
@@ -233,6 +317,14 @@ export function SemanticServerInfoToJSONTyped(value?: SemanticServerInfo | null,
         'meeting_counties_and_sub_provinces': value['meetingCountiesAndSubProvinces'],
         'available_keys': value['availableKeys'],
         'google_api_key': value['googleApiKey'],
+        'dbVersion': value['dbVersion'],
+        'dbPrefix': value['dbPrefix'],
+        'phpVersion': value['phpVersion'],
+        'auto_geocoding_enabled': SemanticServerInfoAutoGeocodingEnabledToJSON(value['autoGeocodingEnabled']),
+        'county_auto_geocoding_enabled': SemanticServerInfoCountyAutoGeocodingEnabledToJSON(value['countyAutoGeocodingEnabled']),
+        'zip_auto_geocoding_enabled': SemanticServerInfoZipAutoGeocodingEnabledToJSON(value['zipAutoGeocodingEnabled']),
+        'commit': value['commit'],
+        'default_closed_status': SemanticServerInfoDefaultClosedStatusToJSON(value['defaultClosedStatus']),
         'aggregator_mode_enabled': SemanticServerInfoAggregatorModeEnabledToJSON(value['aggregatorModeEnabled']),
     };
 }

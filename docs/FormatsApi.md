@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost:8000/main_server*
 
 ## getSemanticFormats
 
-> Array&lt;SemanticFormat&gt; getSemanticFormats(langEnum, showAll, formatIds, keyStrings)
+> Array&lt;SemanticFormat&gt; getSemanticFormats(langEnum, showAll, formatIds, keyStrings, rootServerIds)
 
 Get meeting formats
 
@@ -36,6 +36,8 @@ async function example() {
     formatIds: 1,2,-3,
     // string | Format key strings to filter by. Comma-separated. (optional)
     keyStrings: O,C,
+    // string | Aggregator mode only. Comma-separated root server IDs. Positive includes, negative excludes. (optional)
+    rootServerIds: rootServerIds_example,
   } satisfies GetSemanticFormatsRequest;
 
   try {
@@ -59,6 +61,7 @@ example().catch(console.error);
 | **showAll** | `0`, `1` | Set to &#x60;1&#x60; to include all formats (including ones not currently used by any meeting). | [Optional] [Defaults to `undefined`] [Enum: 0, 1] |
 | **formatIds** | `string` | Format IDs to include (positive) or exclude (negative). Comma-separated. | [Optional] [Defaults to `undefined`] |
 | **keyStrings** | `string` | Format key strings to filter by. Comma-separated. | [Optional] [Defaults to `undefined`] |
+| **rootServerIds** | `string` | Aggregator mode only. Comma-separated root server IDs. Positive includes, negative excludes. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 

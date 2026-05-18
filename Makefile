@@ -12,6 +12,7 @@ generate: openapi.json
 	docker run --rm -v "$(shell pwd):/local" -w /local openapitools/openapi-generator-cli generate \
 	    -i openapi.json \
 	    -g typescript-fetch \
+	    -t /local/templates \
 	    -p npmName=bmlt-server-semantic-client \
 	    -p npmVersion=1.0.0 \
 	    -p supportsES6=true \

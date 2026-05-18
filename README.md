@@ -37,6 +37,22 @@ example().catch(console.error);
 ```
 
 
+### Configure the server URL
+
+By default, requests target `http://localhost:8000/main_server` (the server URL baked into the spec). To point the client at a different BMLT server, pass a `Configuration` with `basePath`:
+
+```ts
+import { Configuration, FieldsApi } from 'bmlt-server-semantic-client';
+
+const config = new Configuration({
+  basePath: 'https://your-bmlt-server.example.org/main_server',
+});
+
+const api = new FieldsApi(config);
+```
+
+`basePath` should point at the server's `/main_server` root — each operation appends its own `/client_interface/json/?switcher=...` path. `Configuration` also accepts `fetchApi`, `headers`, `middleware`, and `credentials`; see `ConfigurationParameters` in `src/runtime.ts` for the full list.
+
 ## Documentation
 
 ### API Endpoints

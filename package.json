@@ -1,18 +1,22 @@
 {
   "name": "bmlt-server-semantic-client",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "OpenAPI client for bmlt-server-semantic-client",
   "author": "OpenAPI-Generator",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bmlt-enabled/bmlt-server-semantic-typescript-client.git"
+    "url": "git+https://github.com/bmlt-enabled/bmlt-server-semantic-typescript-client.git"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "module": "./dist/esm/index.js",
   "sideEffects": false,
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
-    "build": "tsc && tsc -p tsconfig.esm.json",
+    "build": "rm -rf dist && tsc && tsc -p tsconfig.esm.json",
     "prepare": "npm run build"
   },
   "devDependencies": {

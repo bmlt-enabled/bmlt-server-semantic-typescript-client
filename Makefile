@@ -18,7 +18,7 @@ generate: openapi.json
 	    -g typescript-fetch \
 	    -t /local/templates \
 	    -p npmName=bmlt-server-semantic-client \
-	    -p npmVersion=2.0.0 \
+	    -p npmVersion=2.0.1 \
 	    -p supportsES6=true \
 	    --git-repo-id=bmlt-server-semantic-typescript-client \
 	    --git-user-id=bmlt-enabled \

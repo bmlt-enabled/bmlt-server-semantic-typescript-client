@@ -20,11 +20,30 @@ import {
 } from '../models/SemanticFormat';
 
 export interface GetSemanticFormatsRequest {
-    langEnum?: string;
-    showAll?: GetSemanticFormatsShowAllEnum;
-    formatIds?: string;
-    keyStrings?: string;
-    rootServerIds?: string;
+    /**
+     * Language code for translated format names (da, de, el, en, es, fa, fi, fr, it, pl, pt, ru, sv). Defaults to the server language.
+     */
+    langEnum?: string | undefined;
+    /**
+     * Return formats in several languages, one parameter per language code (e.g. `lang_enum[]=en&lang_enum[]=es`). Use instead of `lang_enum`.
+     */
+    langEnum2?: Array<string> | undefined;
+    /**
+     * Set to `1` to include all formats (including ones not currently used by any meeting).
+     */
+    showAll?: GetSemanticFormatsShowAllEnum | undefined;
+    /**
+     * Format IDs to include (positive) or exclude (negative). Comma-separated.
+     */
+    formatIds?: string | undefined;
+    /**
+     * Format key strings to filter by, one parameter per key (e.g. `key_strings[]=O&key_strings[]=C`). Comma-separated values are not supported.
+     */
+    keyStrings?: Array<string> | undefined;
+    /**
+     * Aggregator mode only. Root server IDs, one parameter per ID (e.g. `root_server_ids[]=1&root_server_ids[]=2`). Comma-separated values are not supported. Positive includes, negative excludes.
+     */
+    rootServerIds?: Array<number> | undefined;
 }
 
 /**
@@ -42,6 +61,10 @@ export class FormatsApi extends runtime.BaseAPI {
             queryParameters['lang_enum'] = requestParameters['langEnum'];
         }
 
+        if (requestParameters['langEnum2'] != null) {
+            queryParameters['lang_enum[]'] = requestParameters['langEnum2'];
+        }
+
         if (requestParameters['showAll'] != null) {
             queryParameters['show_all'] = requestParameters['showAll'];
         }
@@ -51,11 +74,11 @@ export class FormatsApi extends runtime.BaseAPI {
         }
 
         if (requestParameters['keyStrings'] != null) {
-            queryParameters['key_strings'] = requestParameters['keyStrings'];
+            queryParameters['key_strings[]'] = requestParameters['keyStrings'];
         }
 
         if (requestParameters['rootServerIds'] != null) {
-            queryParameters['root_server_ids'] = requestParameters['rootServerIds'];
+            queryParameters['root_server_ids[]'] = requestParameters['rootServerIds'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -96,6 +119,6 @@ export class FormatsApi extends runtime.BaseAPI {
  */
 export const GetSemanticFormatsShowAllEnum = {
     _0: '0',
-    _1: '1'
+    _1: '1',
 } as const;
 export type GetSemanticFormatsShowAllEnum = typeof GetSemanticFormatsShowAllEnum[keyof typeof GetSemanticFormatsShowAllEnum];

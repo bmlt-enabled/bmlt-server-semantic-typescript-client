@@ -12,7 +12,7 @@ Name | Type
 `lang` | string
 `id` | string
 `worldId` | string
-`rootServerId` | string
+`rootServerId` | number
 `rootServerUri` | string
 `formatTypeEnum` | string
 

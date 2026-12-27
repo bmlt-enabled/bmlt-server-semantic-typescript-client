@@ -34,8 +34,8 @@ async function example() {
     recursive: recursive_example,
     // '0' | '1' | Set to `1` to include parent service bodies in the result. (optional)
     parents: parents_example,
-    // string | Aggregator mode only. Comma-separated root server IDs. Positive includes, negative excludes. (optional)
-    rootServerIds: rootServerIds_example,
+    // Array<number> | Aggregator mode only. Root server IDs, one parameter per ID (e.g. `root_server_ids[]=1&root_server_ids[]=2`). Comma-separated values are not supported. Positive includes, negative excludes. (optional)
+    rootServerIds: ...,
   } satisfies GetSemanticServiceBodiesRequest;
 
   try {
@@ -58,7 +58,7 @@ example().catch(console.error);
 | **services** | `string` | Service body IDs as comma-separated values. Positive includes, negative excludes. | [Optional] [Defaults to `undefined`] |
 | **recursive** | `0`, `1` | Set to &#x60;1&#x60; to include child service bodies when filtering by &#x60;services&#x60;. | [Optional] [Defaults to `undefined`] [Enum: 0, 1] |
 | **parents** | `0`, `1` | Set to &#x60;1&#x60; to include parent service bodies in the result. | [Optional] [Defaults to `undefined`] [Enum: 0, 1] |
-| **rootServerIds** | `string` | Aggregator mode only. Comma-separated root server IDs. Positive includes, negative excludes. | [Optional] [Defaults to `undefined`] |
+| **rootServerIds** | `Array<number>` | Aggregator mode only. Root server IDs, one parameter per ID (e.g. &#x60;root_server_ids[]&#x3D;1&amp;root_server_ids[]&#x3D;2&#x60;). Comma-separated values are not supported. Positive includes, negative excludes. | [Optional] |
 
 ### Return type
 

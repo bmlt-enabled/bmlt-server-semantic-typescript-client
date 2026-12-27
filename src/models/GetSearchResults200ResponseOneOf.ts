@@ -36,22 +36,20 @@ import {
 export interface GetSearchResults200ResponseOneOf {
     /**
      * 
-     * @type {Array<SemanticMeeting>}
-     * @memberof GetSearchResults200ResponseOneOf
      */
-    meetings?: Array<SemanticMeeting>;
+    meetings: Array<SemanticMeeting>;
     /**
      * 
-     * @type {Array<SemanticFormat>}
-     * @memberof GetSearchResults200ResponseOneOf
      */
-    formats?: Array<SemanticFormat>;
+    formats: Array<SemanticFormat>;
 }
 
 /**
  * Check if a given object implements the GetSearchResults200ResponseOneOf interface.
  */
 export function instanceOfGetSearchResults200ResponseOneOf(value: object): value is GetSearchResults200ResponseOneOf {
+    if (!('meetings' in value) || value['meetings'] === undefined) return false;
+    if (!('formats' in value) || value['formats'] === undefined) return false;
     return true;
 }
 
@@ -65,13 +63,13 @@ export function GetSearchResults200ResponseOneOfFromJSONTyped(json: any, ignoreD
     }
     return {
         
-        'meetings': json['meetings'] == null ? undefined : ((json['meetings'] as Array<any>).map(SemanticMeetingFromJSON)),
-        'formats': json['formats'] == null ? undefined : ((json['formats'] as Array<any>).map(SemanticFormatFromJSON)),
+        'meetings': ((json['meetings'] as Array<any>).map(SemanticMeetingFromJSON)),
+        'formats': ((json['formats'] as Array<any>).map(SemanticFormatFromJSON)),
     };
 }
 
-export function GetSearchResults200ResponseOneOfToJSON(json: any): GetSearchResults200ResponseOneOf {
-    return GetSearchResults200ResponseOneOfToJSONTyped(json, false);
+export function GetSearchResults200ResponseOneOfToJSON(value?: GetSearchResults200ResponseOneOf | null): any {
+    return GetSearchResults200ResponseOneOfToJSONTyped(value, false);
 }
 
 export function GetSearchResults200ResponseOneOfToJSONTyped(value?: GetSearchResults200ResponseOneOf | null, ignoreDiscriminator: boolean = false): any {
@@ -81,8 +79,8 @@ export function GetSearchResults200ResponseOneOfToJSONTyped(value?: GetSearchRes
 
     return {
         
-        'meetings': value['meetings'] == null ? undefined : ((value['meetings'] as Array<any>).map(SemanticMeetingToJSON)),
-        'formats': value['formats'] == null ? undefined : ((value['formats'] as Array<any>).map(SemanticFormatToJSON)),
+        'meetings': ((value['meetings'] as Array<any>).map(SemanticMeetingToJSON)),
+        'formats': ((value['formats'] as Array<any>).map(SemanticFormatToJSON)),
     };
 }
 

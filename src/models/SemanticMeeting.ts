@@ -22,232 +22,172 @@ export interface SemanticMeeting {
     [key: string]: any | any;
     /**
      * Numeric meeting ID, returned as a string.
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    idBigint?: string;
+    idBigint?: string | undefined;
     /**
      * NAWS world committee code.
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    worldidMixed?: string;
+    worldidMixed?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    sharedGroupIdBigint?: string;
+    sharedGroupIdBigint?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    serviceBodyBigint?: string;
+    serviceBodyBigint?: string | undefined;
+    /**
+     * 
+     */
+    serviceBodyName?: string | undefined;
     /**
      * 1=Sunday … 7=Saturday.
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    weekdayTinyint?: string;
+    weekdayTinyint?: string | undefined;
     /**
      * 1=In-person, 2=Virtual, 3=Hybrid.
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    venueType?: string;
+    venueType?: string | undefined;
     /**
      * Local start time, HH:MM:SS.
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    startTime?: string;
+    startTime?: string | undefined;
     /**
      * Duration, HH:MM:SS.
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    durationTime?: string;
+    durationTime?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    timeZone?: string;
+    timeZone?: string | undefined;
     /**
      * Comma-separated format key strings.
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    formats?: string;
+    formats?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    langEnum?: string;
+    langEnum?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    longitude?: string;
+    longitude?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    latitude?: string;
+    latitude?: string | undefined;
     /**
-     * Present only when sorting by distance.
-     * @type {string}
-     * @memberof SemanticMeeting
+     * Empty unless the search is geographic.
      */
-    distanceInKm?: string;
+    distanceInKm?: string | undefined;
     /**
-     * Present only when sorting by distance.
-     * @type {string}
-     * @memberof SemanticMeeting
+     * Empty unless the search is geographic.
      */
-    distanceInMiles?: string;
+    distanceInMiles?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    meetingName?: string;
+    meetingName?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    locationText?: string;
+    locationText?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    locationInfo?: string;
+    locationInfo?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    locationStreet?: string;
+    locationStreet?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    locationCitySubsection?: string;
+    locationCitySubsection?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    locationNeighborhood?: string;
+    locationNeighborhood?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    locationMunicipality?: string;
+    locationMunicipality?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    locationSubProvince?: string;
+    locationSubProvince?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    locationProvince?: string;
+    locationProvince?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    locationPostalCode1?: string;
+    locationPostalCode1?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    locationNation?: string;
+    locationNation?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    comments?: string;
+    comments?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    trainLines?: string;
+    trainLines?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    busLines?: string;
+    busLines?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    phoneMeetingNumber?: string;
+    phoneMeetingNumber?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    virtualMeetingLink?: string;
+    virtualMeetingLink?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    virtualMeetingAdditionalInfo?: string;
+    virtualMeetingAdditionalInfo?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    contactName1?: string;
+    contactName1?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    contactPhone1?: string;
+    contactPhone1?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    contactEmail1?: string;
+    contactEmail1?: string | undefined;
     /**
      * Aggregator mode only — ID of the root server this meeting came from.
-     * @type {string}
-     * @memberof SemanticMeeting
      */
-    rootServerId?: string;
+    rootServerId?: number | undefined;
     /**
-     * 
-     * @type {string}
-     * @memberof SemanticMeeting
+     * Aggregator mode only — ID of this meeting on its source root server.
      */
-    rootServerUri?: string;
+    sourceId?: number | undefined;
     /**
-     * 
-     * @type {string}
-     * @memberof SemanticMeeting
+     * URL of the root server this meeting came from.
      */
-    formatSharedIdList?: string;
+    rootServerUri?: string | undefined;
+    /**
+     * Comma-separated format IDs.
+     */
+    formatSharedIdList?: string | undefined;
+    /**
+     * `1` if published, `0` if not.
+     */
+    published?: string | undefined;
+    /**
+     * Empty unless authenticated with access to the meeting.
+     */
+    emailContact?: string | undefined;
 }
 
 /**
@@ -272,6 +212,7 @@ export function SemanticMeetingFromJSONTyped(json: any, ignoreDiscriminator: boo
         'worldidMixed': json['worldid_mixed'] == null ? undefined : json['worldid_mixed'],
         'sharedGroupIdBigint': json['shared_group_id_bigint'] == null ? undefined : json['shared_group_id_bigint'],
         'serviceBodyBigint': json['service_body_bigint'] == null ? undefined : json['service_body_bigint'],
+        'serviceBodyName': json['service_body_name'] == null ? undefined : json['service_body_name'],
         'weekdayTinyint': json['weekday_tinyint'] == null ? undefined : json['weekday_tinyint'],
         'venueType': json['venue_type'] == null ? undefined : json['venue_type'],
         'startTime': json['start_time'] == null ? undefined : json['start_time'],
@@ -304,13 +245,16 @@ export function SemanticMeetingFromJSONTyped(json: any, ignoreDiscriminator: boo
         'contactPhone1': json['contact_phone_1'] == null ? undefined : json['contact_phone_1'],
         'contactEmail1': json['contact_email_1'] == null ? undefined : json['contact_email_1'],
         'rootServerId': json['root_server_id'] == null ? undefined : json['root_server_id'],
+        'sourceId': json['source_id'] == null ? undefined : json['source_id'],
         'rootServerUri': json['root_server_uri'] == null ? undefined : json['root_server_uri'],
         'formatSharedIdList': json['format_shared_id_list'] == null ? undefined : json['format_shared_id_list'],
+        'published': json['published'] == null ? undefined : json['published'],
+        'emailContact': json['email_contact'] == null ? undefined : json['email_contact'],
     };
 }
 
-export function SemanticMeetingToJSON(json: any): SemanticMeeting {
-    return SemanticMeetingToJSONTyped(json, false);
+export function SemanticMeetingToJSON(value?: SemanticMeeting | null): any {
+    return SemanticMeetingToJSONTyped(value, false);
 }
 
 export function SemanticMeetingToJSONTyped(value?: SemanticMeeting | null, ignoreDiscriminator: boolean = false): any {
@@ -325,6 +269,7 @@ export function SemanticMeetingToJSONTyped(value?: SemanticMeeting | null, ignor
         'worldid_mixed': value['worldidMixed'],
         'shared_group_id_bigint': value['sharedGroupIdBigint'],
         'service_body_bigint': value['serviceBodyBigint'],
+        'service_body_name': value['serviceBodyName'],
         'weekday_tinyint': value['weekdayTinyint'],
         'venue_type': value['venueType'],
         'start_time': value['startTime'],
@@ -357,8 +302,11 @@ export function SemanticMeetingToJSONTyped(value?: SemanticMeeting | null, ignor
         'contact_phone_1': value['contactPhone1'],
         'contact_email_1': value['contactEmail1'],
         'root_server_id': value['rootServerId'],
+        'source_id': value['sourceId'],
         'root_server_uri': value['rootServerUri'],
         'format_shared_id_list': value['formatSharedIdList'],
+        'published': value['published'],
+        'email_contact': value['emailContact'],
     };
 }
 

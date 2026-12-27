@@ -6,7 +6,8 @@
 
 Name | Type
 ------------ | -------------
-`error` | string
+`message` | string
+`errors` | { [key: string]: Array&lt;string&gt;; }
 
 ## Example
 
@@ -15,7 +16,8 @@ import type { SemanticError } from 'bmlt-server-semantic-client'
 
 // TODO: Update the object below with actual values
 const example = {
-  "error": null,
+  "message": null,
+  "errors": null,
 } satisfies SemanticError
 
 console.log(example)

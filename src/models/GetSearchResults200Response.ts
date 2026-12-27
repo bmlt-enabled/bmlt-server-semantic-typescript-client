@@ -12,20 +12,7 @@
  * Do not edit the class manually.
  */
 
-import type { SemanticFormat } from './SemanticFormat';
-import {
-    instanceOfSemanticFormat,
-    SemanticFormatFromJSON,
-    SemanticFormatFromJSONTyped,
-    SemanticFormatToJSON,
-} from './SemanticFormat';
-import type { SemanticMeeting } from './SemanticMeeting';
-import {
-    instanceOfSemanticMeeting,
-    SemanticMeetingFromJSON,
-    SemanticMeetingFromJSONTyped,
-    SemanticMeetingToJSON,
-} from './SemanticMeeting';
+import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import type { GetSearchResults200ResponseOneOf } from './GetSearchResults200ResponseOneOf';
 import {
     instanceOfGetSearchResults200ResponseOneOf,
@@ -33,13 +20,27 @@ import {
     GetSearchResults200ResponseOneOfFromJSONTyped,
     GetSearchResults200ResponseOneOfToJSON,
 } from './GetSearchResults200ResponseOneOf';
+import type { GetSearchResults200ResponseOneOf1 } from './GetSearchResults200ResponseOneOf1';
+import {
+    instanceOfGetSearchResults200ResponseOneOf1,
+    GetSearchResults200ResponseOneOf1FromJSON,
+    GetSearchResults200ResponseOneOf1FromJSONTyped,
+    GetSearchResults200ResponseOneOf1ToJSON,
+} from './GetSearchResults200ResponseOneOf1';
+import type { SemanticMeeting } from './SemanticMeeting';
+import {
+    instanceOfSemanticMeeting,
+    SemanticMeetingFromJSON,
+    SemanticMeetingFromJSONTyped,
+    SemanticMeetingToJSON,
+} from './SemanticMeeting';
 
 /**
  * @type GetSearchResults200Response
  * 
  * @export
  */
-export type GetSearchResults200Response = Array<SemanticFormat> | Array<SemanticMeeting> | GetSearchResults200ResponseOneOf;
+export type GetSearchResults200Response = Array<SemanticMeeting> | GetSearchResults200ResponseOneOf | GetSearchResults200ResponseOneOf1;
 
 export function GetSearchResults200ResponseFromJSON(json: any): GetSearchResults200Response {
     return GetSearchResults200ResponseFromJSONTyped(json, false);
@@ -49,49 +50,51 @@ export function GetSearchResults200ResponseFromJSONTyped(json: any, ignoreDiscri
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfGetSearchResults200ResponseOneOf(json)) {
-        return GetSearchResults200ResponseOneOfFromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfGetSearchResults200ResponseOneOf(json)) {
+            return GetSearchResults200ResponseOneOfFromJSONTyped(json, true);
+        }
+        if (instanceOfGetSearchResults200ResponseOneOf1(json)) {
+            return GetSearchResults200ResponseOneOf1FromJSONTyped(json, true);
+        }
     }
     if (Array.isArray(json)) {
-        if (json.every(item => typeof item === 'object')) {
-            if (json.every(item => instanceOfSemanticFormat(item))) {
-                return json.map(value => SemanticFormatFromJSONTyped(value, true));
-            }
+        if (json.every(item => item !== null && typeof item === 'object')) {
             if (json.every(item => instanceOfSemanticMeeting(item))) {
                 return json.map(value => SemanticMeetingFromJSONTyped(value, true));
             }
         }
+    }
+    if (Array.isArray(json)) {
         return json;
     }
     return {} as any;
 }
 
-export function GetSearchResults200ResponseToJSON(json: any): any {
-    return GetSearchResults200ResponseToJSONTyped(json, false);
+export function GetSearchResults200ResponseToJSON(value?: GetSearchResults200Response | null): any {
+    return GetSearchResults200ResponseToJSONTyped(value, false);
 }
 
 export function GetSearchResults200ResponseToJSONTyped(value?: GetSearchResults200Response | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfGetSearchResults200ResponseOneOf(value)) {
-        return GetSearchResults200ResponseOneOfToJSON(value as GetSearchResults200ResponseOneOf);
+    if (typeof value === 'object') {
+        if (instanceOfGetSearchResults200ResponseOneOf(value)) {
+            return GetSearchResults200ResponseOneOfToJSON(value as GetSearchResults200ResponseOneOf);
+        }
+        if (instanceOfGetSearchResults200ResponseOneOf1(value)) {
+            return GetSearchResults200ResponseOneOf1ToJSON(value as GetSearchResults200ResponseOneOf1);
+        }
     }
     if (Array.isArray(value)) {
-        if (value.every(item => typeof item === 'object')) {
-            if (value.every(item => instanceOfSemanticFormat(item))) {
-                return value.map(value => SemanticFormatToJSON(value as SemanticFormat));
-            }
+        if (value.every(item => item !== null && typeof item === 'object')) {
             if (value.every(item => instanceOfSemanticMeeting(item))) {
                 return value.map(value => SemanticMeetingToJSON(value as SemanticMeeting));
             }
         }
+    }
+    if (Array.isArray(value)) {
         return value;
     }
     return {};

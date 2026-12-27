@@ -1,21 +1,25 @@
 
-# SemanticServerInfoDefaultClosedStatus
+# SemanticMeetingChangeJsonData
 
-Default open/closed status applied when a meeting has neither the OPEN nor CLOSED format.
+Meeting field values before and after the change. Empty when neither is available.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
+`before` | { [key: string]: any; }
+`after` | { [key: string]: any; }
 
 ## Example
 
 ```typescript
-import type { SemanticServerInfoDefaultClosedStatus } from 'bmlt-server-semantic-client'
+import type { SemanticMeetingChangeJsonData } from 'bmlt-server-semantic-client'
 
 // TODO: Update the object below with actual values
 const example = {
-} satisfies SemanticServerInfoDefaultClosedStatus
+  "before": null,
+  "after": null,
+} satisfies SemanticMeetingChangeJsonData
 
 console.log(example)
 
@@ -24,7 +28,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as SemanticServerInfoDefaultClosedStatus
+const exampleParsed = JSON.parse(exampleJSON) as SemanticMeetingChangeJsonData
 console.log(exampleParsed)
 ```
 

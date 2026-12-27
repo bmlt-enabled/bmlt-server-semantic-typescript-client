@@ -14,8 +14,9 @@ Name | Type
 `url` | string
 `helpline` | string
 `worldId` | string
-`rootServerId` | string
-`rootServerUri` | string
+`meetingUpdateUrl` | string
+`contactEmail` | string
+`rootServerId` | number
 
 ## Example
 
@@ -32,8 +33,9 @@ const example = {
   "url": null,
   "helpline": null,
   "worldId": null,
+  "meetingUpdateUrl": null,
+  "contactEmail": null,
   "rootServerId": null,
-  "rootServerUri": null,
 } satisfies SemanticServiceBody
 
 console.log(example)

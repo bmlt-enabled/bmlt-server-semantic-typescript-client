@@ -132,7 +132,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | List of distinct values with usage counts |  -  |
+| **200** | List of distinct values and the meetings that use them. Each item has two properties: &#x60;ids&#x60;, and one named after the requested &#x60;meeting_key&#x60; that holds the value (e.g. &#x60;{\&quot;location_municipality\&quot;: \&quot;Boston\&quot;, \&quot;ids\&quot;: \&quot;1,2\&quot;}&#x60;). Empty values are returned as &#x60;NULL&#x60;. |  -  |
 | **400** | Bad request — usually a missing required parameter. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

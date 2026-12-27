@@ -22,64 +22,48 @@ export interface SemanticServiceBody {
     [key: string]: any | any;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServiceBody
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServiceBody
      */
-    parentId?: string;
+    parentId?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServiceBody
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServiceBody
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServiceBody
      */
-    type?: string;
+    type?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServiceBody
      */
-    url?: string;
+    url?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServiceBody
      */
-    helpline?: string;
+    helpline?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServiceBody
      */
-    worldId?: string;
+    worldId?: string | undefined;
+    /**
+     * URL of the service body's meeting update form.
+     */
+    meetingUpdateUrl?: string | undefined;
+    /**
+     * Present only when the server is configured to include service body email addresses.
+     */
+    contactEmail?: string | undefined;
     /**
      * Aggregator mode only.
-     * @type {string}
-     * @memberof SemanticServiceBody
      */
-    rootServerId?: string;
-    /**
-     * Aggregator mode only.
-     * @type {string}
-     * @memberof SemanticServiceBody
-     */
-    rootServerUri?: string;
+    rootServerId?: number | undefined;
 }
 
 /**
@@ -108,13 +92,14 @@ export function SemanticServiceBodyFromJSONTyped(json: any, ignoreDiscriminator:
         'url': json['url'] == null ? undefined : json['url'],
         'helpline': json['helpline'] == null ? undefined : json['helpline'],
         'worldId': json['world_id'] == null ? undefined : json['world_id'],
+        'meetingUpdateUrl': json['meeting_update_url'] == null ? undefined : json['meeting_update_url'],
+        'contactEmail': json['contact_email'] == null ? undefined : json['contact_email'],
         'rootServerId': json['root_server_id'] == null ? undefined : json['root_server_id'],
-        'rootServerUri': json['root_server_uri'] == null ? undefined : json['root_server_uri'],
     };
 }
 
-export function SemanticServiceBodyToJSON(json: any): SemanticServiceBody {
-    return SemanticServiceBodyToJSONTyped(json, false);
+export function SemanticServiceBodyToJSON(value?: SemanticServiceBody | null): any {
+    return SemanticServiceBodyToJSONTyped(value, false);
 }
 
 export function SemanticServiceBodyToJSONTyped(value?: SemanticServiceBody | null, ignoreDiscriminator: boolean = false): any {
@@ -133,8 +118,9 @@ export function SemanticServiceBodyToJSONTyped(value?: SemanticServiceBody | nul
         'url': value['url'],
         'helpline': value['helpline'],
         'world_id': value['worldId'],
+        'meeting_update_url': value['meetingUpdateUrl'],
+        'contact_email': value['contactEmail'],
         'root_server_id': value['rootServerId'],
-        'root_server_uri': value['rootServerUri'],
     };
 }
 

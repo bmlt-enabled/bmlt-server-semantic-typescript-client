@@ -12,44 +12,58 @@
  * Do not edit the class manually.
  */
 
+import { mapValues } from '../runtime';
 /**
- * @type SemanticServerInfoZipAutoGeocodingEnabled
- * Whether automatic geocoding from postal codes is enabled.
+ * Meeting field values before and after the change. Empty when neither is available.
  * @export
+ * @interface SemanticMeetingChangeJsonData
  */
-export type SemanticServerInfoZipAutoGeocodingEnabled = boolean | string;
-
-export function SemanticServerInfoZipAutoGeocodingEnabledFromJSON(json: any): SemanticServerInfoZipAutoGeocodingEnabled {
-    return SemanticServerInfoZipAutoGeocodingEnabledFromJSONTyped(json, false);
+export interface SemanticMeetingChangeJsonData {
+    /**
+     * 
+     */
+    before?: { [key: string]: any; } | undefined;
+    /**
+     * 
+     */
+    after?: { [key: string]: any; } | undefined;
 }
 
-export function SemanticServerInfoZipAutoGeocodingEnabledFromJSONTyped(json: any, ignoreDiscriminator: boolean): SemanticServerInfoZipAutoGeocodingEnabled {
+/**
+ * Check if a given object implements the SemanticMeetingChangeJsonData interface.
+ */
+export function instanceOfSemanticMeetingChangeJsonData(value: object): value is SemanticMeetingChangeJsonData {
+    return true;
+}
+
+export function SemanticMeetingChangeJsonDataFromJSON(json: any): SemanticMeetingChangeJsonData {
+    return SemanticMeetingChangeJsonDataFromJSONTyped(json, false);
+}
+
+export function SemanticMeetingChangeJsonDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): SemanticMeetingChangeJsonData {
     if (json == null) {
         return json;
     }
-    if (typeof json === 'string') {
-        return json;
-    }
-    if (typeof json === 'boolean') {
-        return json;
-    }
-    return {} as any;
+    return {
+        
+        'before': json['before'] == null ? undefined : json['before'],
+        'after': json['after'] == null ? undefined : json['after'],
+    };
 }
 
-export function SemanticServerInfoZipAutoGeocodingEnabledToJSON(json: any): any {
-    return SemanticServerInfoZipAutoGeocodingEnabledToJSONTyped(json, false);
+export function SemanticMeetingChangeJsonDataToJSON(value?: SemanticMeetingChangeJsonData | null): any {
+    return SemanticMeetingChangeJsonDataToJSONTyped(value, false);
 }
 
-export function SemanticServerInfoZipAutoGeocodingEnabledToJSONTyped(value?: SemanticServerInfoZipAutoGeocodingEnabled | null, ignoreDiscriminator: boolean = false): any {
+export function SemanticMeetingChangeJsonDataToJSONTyped(value?: SemanticMeetingChangeJsonData | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-    if (typeof value === 'string') {
-        return value;
-    }
-    if (typeof value === 'boolean') {
-        return value;
-    }
-    return {};
+
+    return {
+        
+        'before': value['before'],
+        'after': value['after'],
+    };
 }
 

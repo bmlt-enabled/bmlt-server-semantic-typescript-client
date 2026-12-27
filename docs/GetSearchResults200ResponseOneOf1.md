@@ -1,28 +1,22 @@
 
-# GetCoverageArea200Response
+# GetSearchResults200ResponseOneOf1
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`nwCornerLongitude` | number
-`nwCornerLatitude` | number
-`seCornerLongitude` | number
-`seCornerLatitude` | number
+`formats` | [Array&lt;SemanticFormat&gt;](SemanticFormat.md)
 
 ## Example
 
 ```typescript
-import type { GetCoverageArea200Response } from 'bmlt-server-semantic-client'
+import type { GetSearchResults200ResponseOneOf1 } from 'bmlt-server-semantic-client'
 
 // TODO: Update the object below with actual values
 const example = {
-  "nwCornerLongitude": null,
-  "nwCornerLatitude": null,
-  "seCornerLongitude": null,
-  "seCornerLatitude": null,
-} satisfies GetCoverageArea200Response
+  "formats": null,
+} satisfies GetSearchResults200ResponseOneOf1
 
 console.log(example)
 
@@ -31,7 +25,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as GetCoverageArea200Response
+const exampleParsed = JSON.parse(exampleJSON) as GetSearchResults200ResponseOneOf1
 console.log(exampleParsed)
 ```
 

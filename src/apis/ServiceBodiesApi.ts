@@ -20,10 +20,22 @@ import {
 } from '../models/SemanticServiceBody';
 
 export interface GetSemanticServiceBodiesRequest {
-    services?: string;
-    recursive?: GetSemanticServiceBodiesRecursiveEnum;
-    parents?: GetSemanticServiceBodiesParentsEnum;
-    rootServerIds?: string;
+    /**
+     * Service body IDs as comma-separated values. Positive includes, negative excludes.
+     */
+    services?: string | undefined;
+    /**
+     * Set to `1` to include child service bodies when filtering by `services`.
+     */
+    recursive?: GetSemanticServiceBodiesRecursiveEnum | undefined;
+    /**
+     * Set to `1` to include parent service bodies in the result.
+     */
+    parents?: GetSemanticServiceBodiesParentsEnum | undefined;
+    /**
+     * Aggregator mode only. Root server IDs, one parameter per ID (e.g. `root_server_ids[]=1&root_server_ids[]=2`). Comma-separated values are not supported. Positive includes, negative excludes.
+     */
+    rootServerIds?: Array<number> | undefined;
 }
 
 /**
@@ -50,7 +62,7 @@ export class ServiceBodiesApi extends runtime.BaseAPI {
         }
 
         if (requestParameters['rootServerIds'] != null) {
-            queryParameters['root_server_ids'] = requestParameters['rootServerIds'];
+            queryParameters['root_server_ids[]'] = requestParameters['rootServerIds'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -91,7 +103,7 @@ export class ServiceBodiesApi extends runtime.BaseAPI {
  */
 export const GetSemanticServiceBodiesRecursiveEnum = {
     _0: '0',
-    _1: '1'
+    _1: '1',
 } as const;
 export type GetSemanticServiceBodiesRecursiveEnum = typeof GetSemanticServiceBodiesRecursiveEnum[keyof typeof GetSemanticServiceBodiesRecursiveEnum];
 /**
@@ -99,6 +111,6 @@ export type GetSemanticServiceBodiesRecursiveEnum = typeof GetSemanticServiceBod
  */
 export const GetSemanticServiceBodiesParentsEnum = {
     _0: '0',
-    _1: '1'
+    _1: '1',
 } as const;
 export type GetSemanticServiceBodiesParentsEnum = typeof GetSemanticServiceBodiesParentsEnum[keyof typeof GetSemanticServiceBodiesParentsEnum];

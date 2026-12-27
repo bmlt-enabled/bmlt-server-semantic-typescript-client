@@ -21,16 +21,12 @@ import { mapValues } from '../runtime';
 export interface GetFieldKeys200ResponseInner {
     /**
      * 
-     * @type {string}
-     * @memberof GetFieldKeys200ResponseInner
      */
-    key?: string;
+    key?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof GetFieldKeys200ResponseInner
      */
-    description?: string;
+    description?: string | undefined;
 }
 
 /**
@@ -55,8 +51,8 @@ export function GetFieldKeys200ResponseInnerFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetFieldKeys200ResponseInnerToJSON(json: any): GetFieldKeys200ResponseInner {
-    return GetFieldKeys200ResponseInnerToJSONTyped(json, false);
+export function GetFieldKeys200ResponseInnerToJSON(value?: GetFieldKeys200ResponseInner | null): any {
+    return GetFieldKeys200ResponseInnerToJSONTyped(value, false);
 }
 
 export function GetFieldKeys200ResponseInnerToJSONTyped(value?: GetFieldKeys200ResponseInner | null, ignoreDiscriminator: boolean = false): any {

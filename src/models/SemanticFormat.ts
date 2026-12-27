@@ -22,58 +22,40 @@ export interface SemanticFormat {
     [key: string]: any | any;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticFormat
      */
-    keyString?: string;
+    keyString?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticFormat
      */
-    nameString?: string;
+    nameString?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticFormat
      */
-    descriptionString?: string;
+    descriptionString?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticFormat
      */
-    lang?: string;
+    lang?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticFormat
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticFormat
      */
-    worldId?: string;
+    worldId?: string | undefined;
     /**
      * Aggregator mode only.
-     * @type {string}
-     * @memberof SemanticFormat
      */
-    rootServerId?: string;
+    rootServerId?: number | undefined;
     /**
-     * Aggregator mode only.
-     * @type {string}
-     * @memberof SemanticFormat
+     * URL of the root server this format came from.
      */
-    rootServerUri?: string;
+    rootServerUri?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticFormat
      */
-    formatTypeEnum?: string;
+    formatTypeEnum?: string | undefined;
 }
 
 /**
@@ -106,8 +88,8 @@ export function SemanticFormatFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function SemanticFormatToJSON(json: any): SemanticFormat {
-    return SemanticFormatToJSONTyped(json, false);
+export function SemanticFormatToJSON(value?: SemanticFormat | null): any {
+    return SemanticFormatToJSONTyped(value, false);
 }
 
 export function SemanticFormatToJSONTyped(value?: SemanticFormat | null, ignoreDiscriminator: boolean = false): any {

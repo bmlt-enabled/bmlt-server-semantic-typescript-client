@@ -7,7 +7,6 @@
 Name | Type
 ------------ | -------------
 `ids` | string
-`meetingKeyValue` | string
 
 ## Example
 
@@ -17,7 +16,6 @@ import type { GetFieldValues200ResponseInner } from 'bmlt-server-semantic-client
 // TODO: Update the object below with actual values
 const example = {
   "ids": null,
-  "meetingKeyValue": null,
 } satisfies GetFieldValues200ResponseInner
 
 console.log(example)

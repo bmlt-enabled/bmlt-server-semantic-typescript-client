@@ -30,50 +30,177 @@ import {
 } from '../models/SemanticMeetingChange';
 
 export interface GetChangesRequest {
-    startDate?: Date;
-    endDate?: Date;
-    meetingId?: number;
-    serviceBodyId?: number;
+    /**
+     * Start date (inclusive) in YYYY-MM-DD format.
+     */
+    startDate?: Date | undefined;
+    /**
+     * End date (inclusive) in YYYY-MM-DD format.
+     */
+    endDate?: Date | undefined;
+    /**
+     * Restrict to changes for a single meeting.
+     */
+    meetingId?: number | undefined;
+    /**
+     * Restrict to changes within a single service body.
+     */
+    serviceBodyId?: number | undefined;
 }
 
 export interface GetSearchResultsRequest {
-    meetingIds?: string;
-    weekdays?: string;
-    venueTypes?: string;
-    formats?: string;
-    formatsComparisonOperator?: GetSearchResultsFormatsComparisonOperatorEnum;
-    services?: string;
-    recursive?: GetSearchResultsRecursiveEnum;
-    getUsedFormats?: GetSearchResultsGetUsedFormatsEnum;
-    getFormatsOnly?: GetSearchResultsGetFormatsOnlyEnum;
-    searchString?: string;
-    stringSearchIsAnAddress?: GetSearchResultsStringSearchIsAnAddressEnum;
-    searchStringRadius?: number;
-    startsAfterH?: number;
-    startsAfterM?: number;
-    startsBeforeH?: number;
-    startsBeforeM?: number;
-    endsBeforeH?: number;
-    endsBeforeM?: number;
-    minDurationH?: number;
-    minDurationM?: number;
-    maxDurationH?: number;
-    maxDurationM?: number;
-    latVal?: number;
-    longVal?: number;
-    geoWidth?: number;
-    geoWidthKm?: number;
-    sortResultsByDistance?: GetSearchResultsSortResultsByDistanceEnum;
-    meetingKey?: string;
-    meetingKeyValue?: string;
-    dataFieldKey?: string;
-    sortKeys?: string;
-    sortKey?: GetSearchResultsSortKeyEnum;
-    pageSize?: number;
-    pageNum?: number;
-    advancedPublished?: GetSearchResultsAdvancedPublishedEnum;
-    langEnum?: string;
-    rootServerIds?: string;
+    /**
+     * Comma-separated meeting IDs. Positive values include, negative values exclude (e.g. `123,456,-789`).
+     */
+    meetingIds?: string | undefined;
+    /**
+     * Days of week as comma-separated values. 1=Sunday … 7=Saturday. Negative values exclude.
+     */
+    weekdays?: string | undefined;
+    /**
+     * Venue type filter, comma-separated. 1=In-person, 2=Virtual, 3=Hybrid. Negative values exclude.
+     */
+    venueTypes?: string | undefined;
+    /**
+     * Format IDs as comma-separated values. Positive includes, negative excludes.
+     */
+    formats?: string | undefined;
+    /**
+     * Logical operator for combining multiple `formats` values. Defaults to AND.
+     */
+    formatsComparisonOperator?: GetSearchResultsFormatsComparisonOperatorEnum | undefined;
+    /**
+     * Service body IDs as comma-separated values. Positive includes, negative excludes.
+     */
+    services?: string | undefined;
+    /**
+     * Set to `1` to include child service bodies when filtering by `services`.
+     */
+    recursive?: GetSearchResultsRecursiveEnum | undefined;
+    /**
+     * Set to `1` to also return the formats used by the matched meetings (alters response shape to `{meetings, formats}`). Any value enables this, including `0`; omit it to disable.
+     */
+    getUsedFormats?: GetSearchResultsGetUsedFormatsEnum | undefined;
+    /**
+     * Set to `1` to return only the formats used by the matched meetings (alters response shape to `{formats}`). Takes precedence over `get_used_formats`. Any value enables this, including `0`; omit it to disable.
+     */
+    getFormatsOnly?: GetSearchResultsGetFormatsOnlyEnum | undefined;
+    /**
+     * Free-text search string. URL-encode the value.
+     */
+    searchString?: string | undefined;
+    /**
+     * Set to `1` to interpret `SearchString` as an address to geocode. Uses the geocoding provider configured on the server: the BMLT Geo API, or Google, which requires a Google API key.
+     */
+    stringSearchIsAnAddress?: GetSearchResultsStringSearchIsAnAddressEnum | undefined;
+    /**
+     * Radius for address searches. Positive = distance (miles or km depending on server). Negative integer = auto-radius.
+     */
+    searchStringRadius?: number | undefined;
+    /**
+     * Earliest start hour (0–23).
+     */
+    startsAfterH?: number | undefined;
+    /**
+     * Earliest start minute (0–59).
+     */
+    startsAfterM?: number | undefined;
+    /**
+     * Latest start hour (0–23).
+     */
+    startsBeforeH?: number | undefined;
+    /**
+     * Latest start minute (0–59).
+     */
+    startsBeforeM?: number | undefined;
+    /**
+     * Latest end hour (0–23).
+     */
+    endsBeforeH?: number | undefined;
+    /**
+     * Latest end minute (0–59).
+     */
+    endsBeforeM?: number | undefined;
+    /**
+     * Minimum duration, hours portion.
+     */
+    minDurationH?: number | undefined;
+    /**
+     * Minimum duration, minutes portion (0–59).
+     */
+    minDurationM?: number | undefined;
+    /**
+     * Maximum duration, hours portion.
+     */
+    maxDurationH?: number | undefined;
+    /**
+     * Maximum duration, minutes portion (0–59).
+     */
+    maxDurationM?: number | undefined;
+    /**
+     * Latitude for geographic search.
+     */
+    latVal?: number | undefined;
+    /**
+     * Longitude for geographic search.
+     */
+    longVal?: number | undefined;
+    /**
+     * Search radius in miles. Negative integer = auto-radius.
+     */
+    geoWidth?: number | undefined;
+    /**
+     * Search radius in kilometers. Negative integer = auto-radius.
+     */
+    geoWidthKm?: number | undefined;
+    /**
+     * Set to `1` to sort results by distance from `lat_val`/`long_val`.
+     */
+    sortResultsByDistance?: GetSearchResultsSortResultsByDistanceEnum | undefined;
+    /**
+     * Field key to filter on (used with `meeting_key_value`).
+     */
+    meetingKey?: string | undefined;
+    /**
+     * Value to match against the field named by `meeting_key`. To match any of several values, use `meeting_key_value[]` instead.
+     */
+    meetingKeyValue?: string | undefined;
+    /**
+     * Values to match against the field named by `meeting_key`, one parameter per value (e.g. `meeting_key_value[]=Boston&meeting_key_value[]=Salem`).
+     */
+    meetingKeyValue2?: Array<string> | undefined;
+    /**
+     * Comma-separated list of fields to include in each returned meeting (whitelist).
+     */
+    dataFieldKey?: string | undefined;
+    /**
+     * Comma-separated list of fields to sort by.
+     */
+    sortKeys?: string | undefined;
+    /**
+     * Predefined sort alias.
+     */
+    sortKey?: GetSearchResultsSortKeyEnum | undefined;
+    /**
+     * Number of results per page.
+     */
+    pageSize?: number | undefined;
+    /**
+     * Page number, 1-based. Only meaningful when `page_size` is set.
+     */
+    pageNum?: number | undefined;
+    /**
+     * Published-status filter. `1` (the default) returns only published meetings. `0` returns both. `-1` returns only unpublished.
+     */
+    advancedPublished?: GetSearchResultsAdvancedPublishedEnum | undefined;
+    /**
+     * Language code for translated format names (da, de, el, en, es, fa, fi, fr, it, pl, pt, ru, sv). Defaults to the server language.
+     */
+    langEnum?: string | undefined;
+    /**
+     * Aggregator mode only. Root server IDs, one parameter per ID (e.g. `root_server_ids[]=1&root_server_ids[]=2`). Comma-separated values are not supported. Positive includes, negative excludes.
+     */
+    rootServerIds?: Array<number> | undefined;
 }
 
 /**
@@ -88,11 +215,11 @@ export class MeetingsApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         if (requestParameters['startDate'] != null) {
-            queryParameters['start_date'] = (requestParameters['startDate'] as any).toISOString().substring(0,10);
+            queryParameters['start_date'] = runtime.serializeDate(requestParameters['startDate'] as any);
         }
 
         if (requestParameters['endDate'] != null) {
-            queryParameters['end_date'] = (requestParameters['endDate'] as any).toISOString().substring(0,10);
+            queryParameters['end_date'] = runtime.serializeDate(requestParameters['endDate'] as any);
         }
 
         if (requestParameters['meetingId'] != null) {
@@ -256,6 +383,10 @@ export class MeetingsApi extends runtime.BaseAPI {
             queryParameters['meeting_key_value'] = requestParameters['meetingKeyValue'];
         }
 
+        if (requestParameters['meetingKeyValue2'] != null) {
+            queryParameters['meeting_key_value[]'] = requestParameters['meetingKeyValue2'];
+        }
+
         if (requestParameters['dataFieldKey'] != null) {
             queryParameters['data_field_key'] = requestParameters['dataFieldKey'];
         }
@@ -285,7 +416,7 @@ export class MeetingsApi extends runtime.BaseAPI {
         }
 
         if (requestParameters['rootServerIds'] != null) {
-            queryParameters['root_server_ids'] = requestParameters['rootServerIds'];
+            queryParameters['root_server_ids[]'] = requestParameters['rootServerIds'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -328,7 +459,7 @@ export class MeetingsApi extends runtime.BaseAPI {
  */
 export const GetSearchResultsFormatsComparisonOperatorEnum = {
     And: 'AND',
-    Or: 'OR'
+    Or: 'OR',
 } as const;
 export type GetSearchResultsFormatsComparisonOperatorEnum = typeof GetSearchResultsFormatsComparisonOperatorEnum[keyof typeof GetSearchResultsFormatsComparisonOperatorEnum];
 /**
@@ -336,23 +467,21 @@ export type GetSearchResultsFormatsComparisonOperatorEnum = typeof GetSearchResu
  */
 export const GetSearchResultsRecursiveEnum = {
     _0: '0',
-    _1: '1'
+    _1: '1',
 } as const;
 export type GetSearchResultsRecursiveEnum = typeof GetSearchResultsRecursiveEnum[keyof typeof GetSearchResultsRecursiveEnum];
 /**
  * @export
  */
 export const GetSearchResultsGetUsedFormatsEnum = {
-    _0: '0',
-    _1: '1'
+    _1: '1',
 } as const;
 export type GetSearchResultsGetUsedFormatsEnum = typeof GetSearchResultsGetUsedFormatsEnum[keyof typeof GetSearchResultsGetUsedFormatsEnum];
 /**
  * @export
  */
 export const GetSearchResultsGetFormatsOnlyEnum = {
-    _0: '0',
-    _1: '1'
+    _1: '1',
 } as const;
 export type GetSearchResultsGetFormatsOnlyEnum = typeof GetSearchResultsGetFormatsOnlyEnum[keyof typeof GetSearchResultsGetFormatsOnlyEnum];
 /**
@@ -360,7 +489,7 @@ export type GetSearchResultsGetFormatsOnlyEnum = typeof GetSearchResultsGetForma
  */
 export const GetSearchResultsStringSearchIsAnAddressEnum = {
     _0: '0',
-    _1: '1'
+    _1: '1',
 } as const;
 export type GetSearchResultsStringSearchIsAnAddressEnum = typeof GetSearchResultsStringSearchIsAnAddressEnum[keyof typeof GetSearchResultsStringSearchIsAnAddressEnum];
 /**
@@ -368,7 +497,7 @@ export type GetSearchResultsStringSearchIsAnAddressEnum = typeof GetSearchResult
  */
 export const GetSearchResultsSortResultsByDistanceEnum = {
     _0: '0',
-    _1: '1'
+    _1: '1',
 } as const;
 export type GetSearchResultsSortResultsByDistanceEnum = typeof GetSearchResultsSortResultsByDistanceEnum[keyof typeof GetSearchResultsSortResultsByDistanceEnum];
 /**
@@ -379,15 +508,15 @@ export const GetSearchResultsSortKeyEnum = {
     Time: 'time',
     Town: 'town',
     State: 'state',
-    WeekdayState: 'weekday_state'
+    WeekdayState: 'weekday_state',
 } as const;
 export type GetSearchResultsSortKeyEnum = typeof GetSearchResultsSortKeyEnum[keyof typeof GetSearchResultsSortKeyEnum];
 /**
  * @export
  */
 export const GetSearchResultsAdvancedPublishedEnum = {
-    NUMBER_1: 1,
+    NUMBER_MINUS_1: -1,
     NUMBER_0: 0,
-    NUMBER_MINUS_1: -1
+    NUMBER_1: 1,
 } as const;
 export type GetSearchResultsAdvancedPublishedEnum = typeof GetSearchResultsAdvancedPublishedEnum[keyof typeof GetSearchResultsAdvancedPublishedEnum];

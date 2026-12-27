@@ -30,9 +30,18 @@ import {
 } from '../models/SemanticError';
 
 export interface GetFieldValuesRequest {
+    /**
+     * Field key whose distinct values should be returned.
+     */
     meetingKey: string;
-    specificFormats?: string;
-    allFormats?: GetFieldValuesAllFormatsEnum;
+    /**
+     * Comma-separated list of format IDs to limit the field values to.
+     */
+    specificFormats?: string | undefined;
+    /**
+     * Set to `1` to include all formats (not just `specific_formats`).
+     */
+    allFormats?: GetFieldValuesAllFormatsEnum | undefined;
 }
 
 /**
@@ -140,6 +149,6 @@ export class FieldsApi extends runtime.BaseAPI {
  */
 export const GetFieldValuesAllFormatsEnum = {
     _0: '0',
-    _1: '1'
+    _1: '1',
 } as const;
 export type GetFieldValuesAllFormatsEnum = typeof GetFieldValuesAllFormatsEnum[keyof typeof GetFieldValuesAllFormatsEnum];

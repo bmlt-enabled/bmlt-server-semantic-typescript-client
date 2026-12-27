@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { SemanticMeetingChangeJsonData } from './SemanticMeetingChangeJsonData';
+import {
+    SemanticMeetingChangeJsonDataFromJSON,
+    SemanticMeetingChangeJsonDataFromJSONTyped,
+    SemanticMeetingChangeJsonDataToJSON,
+    SemanticMeetingChangeJsonDataToJSONTyped,
+} from './SemanticMeetingChangeJsonData';
+
 /**
  * 
  * @export
@@ -22,64 +30,56 @@ export interface SemanticMeetingChange {
     [key: string]: any | any;
     /**
      * Unix timestamp of the change.
-     * @type {string}
-     * @memberof SemanticMeetingChange
      */
-    dateInt?: string;
+    dateInt?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeetingChange
      */
-    dateString?: string;
+    dateString?: string | undefined;
     /**
      * e.g. comdef_change_type_change, comdef_change_type_new, comdef_change_type_delete.
-     * @type {string}
-     * @memberof SemanticMeetingChange
      */
-    changeType?: string;
+    changeType?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeetingChange
      */
-    meetingId?: string;
+    changeId?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeetingChange
      */
-    meetingName?: string;
+    meetingId?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeetingChange
      */
-    userId?: string;
+    meetingName?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeetingChange
      */
-    userName?: string;
+    userId?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeetingChange
      */
-    serviceBodyId?: string;
+    userName?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticMeetingChange
      */
-    serviceBodyName?: string;
+    serviceBodyId?: string | undefined;
     /**
-     * Per-field before/after values for change events.
-     * @type {{ [key: string]: any; }}
-     * @memberof SemanticMeetingChange
+     * 
      */
-    details?: { [key: string]: any; };
+    serviceBodyName?: string | undefined;
+    /**
+     * `1` if the change left a meeting record, `0` if not (e.g. a deletion).
+     */
+    meetingExists?: string | undefined;
+    /**
+     * Human-readable description of the change.
+     */
+    details?: string | undefined;
+    /**
+     * 
+     */
+    jsonData?: SemanticMeetingChangeJsonData | undefined;
 }
 
 /**
@@ -103,18 +103,21 @@ export function SemanticMeetingChangeFromJSONTyped(json: any, ignoreDiscriminato
         'dateInt': json['date_int'] == null ? undefined : json['date_int'],
         'dateString': json['date_string'] == null ? undefined : json['date_string'],
         'changeType': json['change_type'] == null ? undefined : json['change_type'],
+        'changeId': json['change_id'] == null ? undefined : json['change_id'],
         'meetingId': json['meeting_id'] == null ? undefined : json['meeting_id'],
         'meetingName': json['meeting_name'] == null ? undefined : json['meeting_name'],
         'userId': json['user_id'] == null ? undefined : json['user_id'],
         'userName': json['user_name'] == null ? undefined : json['user_name'],
         'serviceBodyId': json['service_body_id'] == null ? undefined : json['service_body_id'],
         'serviceBodyName': json['service_body_name'] == null ? undefined : json['service_body_name'],
+        'meetingExists': json['meeting_exists'] == null ? undefined : json['meeting_exists'],
         'details': json['details'] == null ? undefined : json['details'],
+        'jsonData': json['json_data'] == null ? undefined : SemanticMeetingChangeJsonDataFromJSON(json['json_data']),
     };
 }
 
-export function SemanticMeetingChangeToJSON(json: any): SemanticMeetingChange {
-    return SemanticMeetingChangeToJSONTyped(json, false);
+export function SemanticMeetingChangeToJSON(value?: SemanticMeetingChange | null): any {
+    return SemanticMeetingChangeToJSONTyped(value, false);
 }
 
 export function SemanticMeetingChangeToJSONTyped(value?: SemanticMeetingChange | null, ignoreDiscriminator: boolean = false): any {
@@ -128,13 +131,16 @@ export function SemanticMeetingChangeToJSONTyped(value?: SemanticMeetingChange |
         'date_int': value['dateInt'],
         'date_string': value['dateString'],
         'change_type': value['changeType'],
+        'change_id': value['changeId'],
         'meeting_id': value['meetingId'],
         'meeting_name': value['meetingName'],
         'user_id': value['userId'],
         'user_name': value['userName'],
         'service_body_id': value['serviceBodyId'],
         'service_body_name': value['serviceBodyName'],
+        'meeting_exists': value['meetingExists'],
         'details': value['details'],
+        'json_data': SemanticMeetingChangeJsonDataToJSON(value['jsonData']),
     };
 }
 

@@ -19,24 +19,18 @@ import { mapValues } from '../runtime';
  * @interface GetFieldValues200ResponseInner
  */
 export interface GetFieldValues200ResponseInner {
+    [key: string]: string | any;
     /**
-     * 
-     * @type {string}
-     * @memberof GetFieldValues200ResponseInner
+     * Comma-separated meeting IDs.
      */
-    ids?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof GetFieldValues200ResponseInner
-     */
-    meetingKeyValue?: string;
+    ids: string;
 }
 
 /**
  * Check if a given object implements the GetFieldValues200ResponseInner interface.
  */
 export function instanceOfGetFieldValues200ResponseInner(value: object): value is GetFieldValues200ResponseInner {
+    if (!('ids' in value) || value['ids'] === undefined) return false;
     return true;
 }
 
@@ -50,13 +44,13 @@ export function GetFieldValues200ResponseInnerFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-        'ids': json['ids'] == null ? undefined : json['ids'],
-        'meetingKeyValue': json['meeting_key_value'] == null ? undefined : json['meeting_key_value'],
+            ...json,
+        'ids': json['ids'],
     };
 }
 
-export function GetFieldValues200ResponseInnerToJSON(json: any): GetFieldValues200ResponseInner {
-    return GetFieldValues200ResponseInnerToJSONTyped(json, false);
+export function GetFieldValues200ResponseInnerToJSON(value?: GetFieldValues200ResponseInner | null): any {
+    return GetFieldValues200ResponseInnerToJSONTyped(value, false);
 }
 
 export function GetFieldValues200ResponseInnerToJSONTyped(value?: GetFieldValues200ResponseInner | null, ignoreDiscriminator: boolean = false): any {
@@ -66,8 +60,8 @@ export function GetFieldValues200ResponseInnerToJSONTyped(value?: GetFieldValues
 
     return {
         
+            ...value,
         'ids': value['ids'],
-        'meeting_key_value': value['meetingKeyValue'],
     };
 }
 

@@ -21,11 +21,13 @@ import { mapValues } from '../runtime';
 export interface SemanticError {
     [key: string]: any | any;
     /**
-     * Human-readable error message.
-     * @type {string}
-     * @memberof SemanticError
+     * Human-readable error message. May be empty.
      */
-    error?: string;
+    message?: string | undefined;
+    /**
+     * Validation messages keyed by parameter name. Present only for validation failures.
+     */
+    errors?: { [key: string]: Array<string>; } | undefined;
 }
 
 /**
@@ -46,12 +48,13 @@ export function SemanticErrorFromJSONTyped(json: any, ignoreDiscriminator: boole
     return {
         
             ...json,
-        'error': json['error'] == null ? undefined : json['error'],
+        'message': json['message'] == null ? undefined : json['message'],
+        'errors': json['errors'] == null ? undefined : json['errors'],
     };
 }
 
-export function SemanticErrorToJSON(json: any): SemanticError {
-    return SemanticErrorToJSONTyped(json, false);
+export function SemanticErrorToJSON(value?: SemanticError | null): any {
+    return SemanticErrorToJSONTyped(value, false);
 }
 
 export function SemanticErrorToJSONTyped(value?: SemanticError | null, ignoreDiscriminator: boolean = false): any {
@@ -62,7 +65,8 @@ export function SemanticErrorToJSONTyped(value?: SemanticError | null, ignoreDis
     return {
         
             ...value,
-        'error': value['error'],
+        'message': value['message'],
+        'errors': value['errors'],
     };
 }
 

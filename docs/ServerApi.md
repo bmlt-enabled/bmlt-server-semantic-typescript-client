@@ -61,7 +61,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Bounding box for the area covered by this server\&#39;s meetings |  -  |
+| **200** | Single-element array holding the bounding box for the area covered by this server\&#39;s meetings |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -118,7 +118,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Server metadata such as version, language, semantic admin URL, etc. |  -  |
+| **200** | Server metadata such as version, language and geocoding settings. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

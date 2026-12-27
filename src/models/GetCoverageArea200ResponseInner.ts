@@ -20,29 +20,21 @@ import { mapValues } from '../runtime';
  */
 export interface GetCoverageArea200ResponseInner {
     /**
-     * Longitude of the north-west corner of the bounding box.
-     * @type {string}
-     * @memberof GetCoverageArea200ResponseInner
+     * 
      */
-    nwCornerLongitude?: string;
+    nwCornerLongitude?: string | undefined;
     /**
-     * Latitude of the north-west corner of the bounding box.
-     * @type {string}
-     * @memberof GetCoverageArea200ResponseInner
+     * 
      */
-    nwCornerLatitude?: string;
+    nwCornerLatitude?: string | undefined;
     /**
-     * Longitude of the south-east corner of the bounding box.
-     * @type {string}
-     * @memberof GetCoverageArea200ResponseInner
+     * 
      */
-    seCornerLongitude?: string;
+    seCornerLongitude?: string | undefined;
     /**
-     * Latitude of the south-east corner of the bounding box.
-     * @type {string}
-     * @memberof GetCoverageArea200ResponseInner
+     * 
      */
-    seCornerLatitude?: string;
+    seCornerLatitude?: string | undefined;
 }
 
 /**
@@ -69,8 +61,8 @@ export function GetCoverageArea200ResponseInnerFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function GetCoverageArea200ResponseInnerToJSON(json: any): GetCoverageArea200ResponseInner {
-    return GetCoverageArea200ResponseInnerToJSONTyped(json, false);
+export function GetCoverageArea200ResponseInnerToJSON(value?: GetCoverageArea200ResponseInner | null): any {
+    return GetCoverageArea200ResponseInnerToJSONTyped(value, false);
 }
 
 export function GetCoverageArea200ResponseInnerToJSONTyped(value?: GetCoverageArea200ResponseInner | null, ignoreDiscriminator: boolean = false): any {

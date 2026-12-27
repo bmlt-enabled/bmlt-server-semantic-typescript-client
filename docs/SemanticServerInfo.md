@@ -18,8 +18,6 @@ Name | Type
 `charSet` | string
 `distanceUnits` | string
 `semanticAdmin` | string
-`emailEnabled` | string
-`emailIncludesServiceBodies` | string
 `changesPerMeeting` | string
 `meetingStatesAndProvinces` | string
 `meetingCountiesAndSubProvinces` | string
@@ -28,12 +26,12 @@ Name | Type
 `dbVersion` | string
 `dbPrefix` | string
 `phpVersion` | string
-`autoGeocodingEnabled` | [SemanticServerInfoAutoGeocodingEnabled](SemanticServerInfoAutoGeocodingEnabled.md)
-`countyAutoGeocodingEnabled` | [SemanticServerInfoCountyAutoGeocodingEnabled](SemanticServerInfoCountyAutoGeocodingEnabled.md)
-`zipAutoGeocodingEnabled` | [SemanticServerInfoZipAutoGeocodingEnabled](SemanticServerInfoZipAutoGeocodingEnabled.md)
+`autoGeocodingEnabled` | boolean
+`countyAutoGeocodingEnabled` | boolean
+`zipAutoGeocodingEnabled` | boolean
 `commit` | string
-`defaultClosedStatus` | [SemanticServerInfoDefaultClosedStatus](SemanticServerInfoDefaultClosedStatus.md)
-`aggregatorModeEnabled` | [SemanticServerInfoAggregatorModeEnabled](SemanticServerInfoAggregatorModeEnabled.md)
+`defaultClosedStatus` | boolean
+`aggregatorModeEnabled` | boolean
 
 ## Example
 
@@ -54,8 +52,6 @@ const example = {
   "charSet": null,
   "distanceUnits": null,
   "semanticAdmin": null,
-  "emailEnabled": null,
-  "emailIncludesServiceBodies": null,
   "changesPerMeeting": null,
   "meetingStatesAndProvinces": null,
   "meetingCountiesAndSubProvinces": null,

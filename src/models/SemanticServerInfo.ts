@@ -13,42 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { SemanticServerInfoAggregatorModeEnabled } from './SemanticServerInfoAggregatorModeEnabled';
-import {
-    SemanticServerInfoAggregatorModeEnabledFromJSON,
-    SemanticServerInfoAggregatorModeEnabledFromJSONTyped,
-    SemanticServerInfoAggregatorModeEnabledToJSON,
-    SemanticServerInfoAggregatorModeEnabledToJSONTyped,
-} from './SemanticServerInfoAggregatorModeEnabled';
-import type { SemanticServerInfoCountyAutoGeocodingEnabled } from './SemanticServerInfoCountyAutoGeocodingEnabled';
-import {
-    SemanticServerInfoCountyAutoGeocodingEnabledFromJSON,
-    SemanticServerInfoCountyAutoGeocodingEnabledFromJSONTyped,
-    SemanticServerInfoCountyAutoGeocodingEnabledToJSON,
-    SemanticServerInfoCountyAutoGeocodingEnabledToJSONTyped,
-} from './SemanticServerInfoCountyAutoGeocodingEnabled';
-import type { SemanticServerInfoAutoGeocodingEnabled } from './SemanticServerInfoAutoGeocodingEnabled';
-import {
-    SemanticServerInfoAutoGeocodingEnabledFromJSON,
-    SemanticServerInfoAutoGeocodingEnabledFromJSONTyped,
-    SemanticServerInfoAutoGeocodingEnabledToJSON,
-    SemanticServerInfoAutoGeocodingEnabledToJSONTyped,
-} from './SemanticServerInfoAutoGeocodingEnabled';
-import type { SemanticServerInfoDefaultClosedStatus } from './SemanticServerInfoDefaultClosedStatus';
-import {
-    SemanticServerInfoDefaultClosedStatusFromJSON,
-    SemanticServerInfoDefaultClosedStatusFromJSONTyped,
-    SemanticServerInfoDefaultClosedStatusToJSON,
-    SemanticServerInfoDefaultClosedStatusToJSONTyped,
-} from './SemanticServerInfoDefaultClosedStatus';
-import type { SemanticServerInfoZipAutoGeocodingEnabled } from './SemanticServerInfoZipAutoGeocodingEnabled';
-import {
-    SemanticServerInfoZipAutoGeocodingEnabledFromJSON,
-    SemanticServerInfoZipAutoGeocodingEnabledFromJSONTyped,
-    SemanticServerInfoZipAutoGeocodingEnabledToJSON,
-    SemanticServerInfoZipAutoGeocodingEnabledToJSONTyped,
-} from './SemanticServerInfoZipAutoGeocodingEnabled';
-
 /**
  * 
  * @export
@@ -58,172 +22,108 @@ export interface SemanticServerInfo {
     [key: string]: any | any;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    version?: string;
+    version?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    versionInt?: string;
+    versionInt?: string | undefined;
     /**
      * Comma-separated language codes.
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    langs?: string;
+    langs?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    nativeLang?: string;
+    nativeLang?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    centerLongitude?: string;
+    centerLongitude?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    centerLatitude?: string;
+    centerLatitude?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    centerZoom?: string;
+    centerZoom?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    defaultDuration?: string;
+    defaultDuration?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    regionBias?: string;
+    regionBias?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    charSet?: string;
+    charSet?: string | undefined;
     /**
      * 
-     * @type {SemanticServerInfoDistanceUnitsEnum}
-     * @memberof SemanticServerInfo
      */
-    distanceUnits?: SemanticServerInfoDistanceUnitsEnum;
+    distanceUnits?: SemanticServerInfoDistanceUnitsEnum | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    semanticAdmin?: string;
+    semanticAdmin?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    emailEnabled?: string;
+    changesPerMeeting?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    emailIncludesServiceBodies?: string;
+    meetingStatesAndProvinces?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    changesPerMeeting?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SemanticServerInfo
-     */
-    meetingStatesAndProvinces?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SemanticServerInfo
-     */
-    meetingCountiesAndSubProvinces?: string;
+    meetingCountiesAndSubProvinces?: string | undefined;
     /**
      * Comma-separated list of field keys exposed by this server.
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    availableKeys?: string;
+    availableKeys?: string | undefined;
+    /**
+     * Null in aggregator mode.
+     */
+    googleApiKey?: string | null | undefined;
+    /**
+     * Name of the last database migration.
+     */
+    dbVersion?: string | undefined;
     /**
      * 
-     * @type {string}
-     * @memberof SemanticServerInfo
      */
-    googleApiKey?: string;
-    /**
-     * Identifier of the most recently applied database migration.
-     * @type {string}
-     * @memberof SemanticServerInfo
-     */
-    dbVersion?: string;
-    /**
-     * Configured database table prefix.
-     * @type {string}
-     * @memberof SemanticServerInfo
-     */
-    dbPrefix?: string;
-    /**
-     * PHP version powering the server.
-     * @type {string}
-     * @memberof SemanticServerInfo
-     */
-    phpVersion?: string;
+    dbPrefix?: string | undefined;
     /**
      * 
-     * @type {SemanticServerInfoAutoGeocodingEnabled}
-     * @memberof SemanticServerInfo
      */
-    autoGeocodingEnabled?: SemanticServerInfoAutoGeocodingEnabled;
+    phpVersion?: string | undefined;
     /**
      * 
-     * @type {SemanticServerInfoCountyAutoGeocodingEnabled}
-     * @memberof SemanticServerInfo
      */
-    countyAutoGeocodingEnabled?: SemanticServerInfoCountyAutoGeocodingEnabled;
+    autoGeocodingEnabled?: boolean | undefined;
     /**
      * 
-     * @type {SemanticServerInfoZipAutoGeocodingEnabled}
-     * @memberof SemanticServerInfo
      */
-    zipAutoGeocodingEnabled?: SemanticServerInfoZipAutoGeocodingEnabled;
-    /**
-     * Source-control commit identifier of the running build.
-     * @type {string}
-     * @memberof SemanticServerInfo
-     */
-    commit?: string;
+    countyAutoGeocodingEnabled?: boolean | undefined;
     /**
      * 
-     * @type {SemanticServerInfoDefaultClosedStatus}
-     * @memberof SemanticServerInfo
      */
-    defaultClosedStatus?: SemanticServerInfoDefaultClosedStatus;
+    zipAutoGeocodingEnabled?: boolean | undefined;
     /**
      * 
-     * @type {SemanticServerInfoAggregatorModeEnabled}
-     * @memberof SemanticServerInfo
      */
-    aggregatorModeEnabled?: SemanticServerInfoAggregatorModeEnabled;
+    commit?: string | undefined;
+    /**
+     * 
+     */
+    defaultClosedStatus?: boolean | undefined;
+    /**
+     * True if this server is running in aggregator mode.
+     */
+    aggregatorModeEnabled?: boolean | undefined;
 }
 
 
@@ -232,7 +132,7 @@ export interface SemanticServerInfo {
  */
 export const SemanticServerInfoDistanceUnitsEnum = {
     Mi: 'mi',
-    Km: 'km'
+    Km: 'km',
 } as const;
 export type SemanticServerInfoDistanceUnitsEnum = typeof SemanticServerInfoDistanceUnitsEnum[keyof typeof SemanticServerInfoDistanceUnitsEnum];
 
@@ -267,27 +167,25 @@ export function SemanticServerInfoFromJSONTyped(json: any, ignoreDiscriminator: 
         'charSet': json['charSet'] == null ? undefined : json['charSet'],
         'distanceUnits': json['distanceUnits'] == null ? undefined : json['distanceUnits'],
         'semanticAdmin': json['semanticAdmin'] == null ? undefined : json['semanticAdmin'],
-        'emailEnabled': json['emailEnabled'] == null ? undefined : json['emailEnabled'],
-        'emailIncludesServiceBodies': json['emailIncludesServiceBodies'] == null ? undefined : json['emailIncludesServiceBodies'],
         'changesPerMeeting': json['changesPerMeeting'] == null ? undefined : json['changesPerMeeting'],
         'meetingStatesAndProvinces': json['meeting_states_and_provinces'] == null ? undefined : json['meeting_states_and_provinces'],
         'meetingCountiesAndSubProvinces': json['meeting_counties_and_sub_provinces'] == null ? undefined : json['meeting_counties_and_sub_provinces'],
         'availableKeys': json['available_keys'] == null ? undefined : json['available_keys'],
-        'googleApiKey': json['google_api_key'] == null ? undefined : json['google_api_key'],
+        'googleApiKey': json['google_api_key'] === undefined ? undefined : json['google_api_key'] === null ? null : json['google_api_key'],
         'dbVersion': json['dbVersion'] == null ? undefined : json['dbVersion'],
         'dbPrefix': json['dbPrefix'] == null ? undefined : json['dbPrefix'],
         'phpVersion': json['phpVersion'] == null ? undefined : json['phpVersion'],
-        'autoGeocodingEnabled': json['auto_geocoding_enabled'] == null ? undefined : SemanticServerInfoAutoGeocodingEnabledFromJSON(json['auto_geocoding_enabled']),
-        'countyAutoGeocodingEnabled': json['county_auto_geocoding_enabled'] == null ? undefined : SemanticServerInfoCountyAutoGeocodingEnabledFromJSON(json['county_auto_geocoding_enabled']),
-        'zipAutoGeocodingEnabled': json['zip_auto_geocoding_enabled'] == null ? undefined : SemanticServerInfoZipAutoGeocodingEnabledFromJSON(json['zip_auto_geocoding_enabled']),
+        'autoGeocodingEnabled': json['auto_geocoding_enabled'] == null ? undefined : json['auto_geocoding_enabled'],
+        'countyAutoGeocodingEnabled': json['county_auto_geocoding_enabled'] == null ? undefined : json['county_auto_geocoding_enabled'],
+        'zipAutoGeocodingEnabled': json['zip_auto_geocoding_enabled'] == null ? undefined : json['zip_auto_geocoding_enabled'],
         'commit': json['commit'] == null ? undefined : json['commit'],
-        'defaultClosedStatus': json['default_closed_status'] == null ? undefined : SemanticServerInfoDefaultClosedStatusFromJSON(json['default_closed_status']),
-        'aggregatorModeEnabled': json['aggregator_mode_enabled'] == null ? undefined : SemanticServerInfoAggregatorModeEnabledFromJSON(json['aggregator_mode_enabled']),
+        'defaultClosedStatus': json['default_closed_status'] == null ? undefined : json['default_closed_status'],
+        'aggregatorModeEnabled': json['aggregator_mode_enabled'] == null ? undefined : json['aggregator_mode_enabled'],
     };
 }
 
-export function SemanticServerInfoToJSON(json: any): SemanticServerInfo {
-    return SemanticServerInfoToJSONTyped(json, false);
+export function SemanticServerInfoToJSON(value?: SemanticServerInfo | null): any {
+    return SemanticServerInfoToJSONTyped(value, false);
 }
 
 export function SemanticServerInfoToJSONTyped(value?: SemanticServerInfo | null, ignoreDiscriminator: boolean = false): any {
@@ -310,8 +208,6 @@ export function SemanticServerInfoToJSONTyped(value?: SemanticServerInfo | null,
         'charSet': value['charSet'],
         'distanceUnits': value['distanceUnits'],
         'semanticAdmin': value['semanticAdmin'],
-        'emailEnabled': value['emailEnabled'],
-        'emailIncludesServiceBodies': value['emailIncludesServiceBodies'],
         'changesPerMeeting': value['changesPerMeeting'],
         'meeting_states_and_provinces': value['meetingStatesAndProvinces'],
         'meeting_counties_and_sub_provinces': value['meetingCountiesAndSubProvinces'],
@@ -320,12 +216,12 @@ export function SemanticServerInfoToJSONTyped(value?: SemanticServerInfo | null,
         'dbVersion': value['dbVersion'],
         'dbPrefix': value['dbPrefix'],
         'phpVersion': value['phpVersion'],
-        'auto_geocoding_enabled': SemanticServerInfoAutoGeocodingEnabledToJSON(value['autoGeocodingEnabled']),
-        'county_auto_geocoding_enabled': SemanticServerInfoCountyAutoGeocodingEnabledToJSON(value['countyAutoGeocodingEnabled']),
-        'zip_auto_geocoding_enabled': SemanticServerInfoZipAutoGeocodingEnabledToJSON(value['zipAutoGeocodingEnabled']),
+        'auto_geocoding_enabled': value['autoGeocodingEnabled'],
+        'county_auto_geocoding_enabled': value['countyAutoGeocodingEnabled'],
+        'zip_auto_geocoding_enabled': value['zipAutoGeocodingEnabled'],
         'commit': value['commit'],
-        'default_closed_status': SemanticServerInfoDefaultClosedStatusToJSON(value['defaultClosedStatus']),
-        'aggregator_mode_enabled': SemanticServerInfoAggregatorModeEnabledToJSON(value['aggregatorModeEnabled']),
+        'default_closed_status': value['defaultClosedStatus'],
+        'aggregator_mode_enabled': value['aggregatorModeEnabled'],
     };
 }
 

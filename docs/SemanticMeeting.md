@@ -11,6 +11,7 @@ Name | Type
 `worldidMixed` | string
 `sharedGroupIdBigint` | string
 `serviceBodyBigint` | string
+`serviceBodyName` | string
 `weekdayTinyint` | string
 `venueType` | string
 `startTime` | string
@@ -42,9 +43,12 @@ Name | Type
 `contactName1` | string
 `contactPhone1` | string
 `contactEmail1` | string
-`rootServerId` | string
+`rootServerId` | number
+`sourceId` | number
 `rootServerUri` | string
 `formatSharedIdList` | string
+`published` | string
+`emailContact` | string
 
 ## Example
 
@@ -57,6 +61,7 @@ const example = {
   "worldidMixed": null,
   "sharedGroupIdBigint": null,
   "serviceBodyBigint": null,
+  "serviceBodyName": null,
   "weekdayTinyint": null,
   "venueType": null,
   "startTime": null,
@@ -89,8 +94,11 @@ const example = {
   "contactPhone1": null,
   "contactEmail1": null,
   "rootServerId": null,
+  "sourceId": null,
   "rootServerUri": null,
   "formatSharedIdList": null,
+  "published": null,
+  "emailContact": null,
 } satisfies SemanticMeeting
 
 console.log(example)

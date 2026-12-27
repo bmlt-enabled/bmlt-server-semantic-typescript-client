@@ -17,7 +17,7 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies and build 🔧
-        run: npm ci && npm run build && npm --no-git-tag-version version $GITHUB_REF_NAME
+        run: npm ci && npm run build && npm --no-git-tag-version --allow-same-version version $GITHUB_REF_NAME
 
       - name: Publish package on NPM 📦
         run: npm publish

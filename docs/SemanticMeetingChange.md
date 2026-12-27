@@ -9,13 +9,16 @@ Name | Type
 `dateInt` | string
 `dateString` | string
 `changeType` | string
+`changeId` | string
 `meetingId` | string
 `meetingName` | string
 `userId` | string
 `userName` | string
 `serviceBodyId` | string
 `serviceBodyName` | string
-`details` | { [key: string]: any; }
+`meetingExists` | string
+`details` | string
+`jsonData` | [SemanticMeetingChangeJsonData](SemanticMeetingChangeJsonData.md)
 
 ## Example
 
@@ -27,13 +30,16 @@ const example = {
   "dateInt": null,
   "dateString": null,
   "changeType": null,
+  "changeId": null,
   "meetingId": null,
   "meetingName": null,
   "userId": null,
   "userName": null,
   "serviceBodyId": null,
   "serviceBodyName": null,
+  "meetingExists": null,
   "details": null,
+  "jsonData": null,
 } satisfies SemanticMeetingChange
 
 console.log(example)
